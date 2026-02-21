@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import { Button, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import React, { useState } from "react";
+import getDesignTokens from "styles/Theme";
 
 function App() {
+   const [mode, setMyMode] = useState(
+    localStorage.getItem("currentMode") === null
+      ? "dark"
+      : localStorage.getItem("currentMode") === "light"
+        ? "light"
+        : "dark",
+  );
+    const theme = React.useMemo(() => 
+    createTheme(getDesignTokens(mode)), [mode])
   return (
+     <ThemeProvider  theme={theme}>
+      <CssBaseline />
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Button variant="text" color="primary"
+      onClick={() => {
+          localStorage.setItem("currentMode",
+                theme.palette.mode === "light"? "dark" : "light"
+              )
+              setMyMode(theme.palette.mode === "light" ? "dark" : "light");
+      }
+      }>Change Theme</Button>
     </div>
+  </ThemeProvider>
   );
 }
 
