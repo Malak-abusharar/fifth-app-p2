@@ -1,7 +1,17 @@
-import { Button, createTheme, CssBaseline, Menu, MenuItem, ThemeProvider } from "@mui/material";
+import { Button, ButtonBase, createTheme, CssBaseline, Grid, Paper, Stack, styled, ThemeProvider } from "@mui/material";
 import AppBarr from "component/AppBarr";
-import React, { useRef, useState } from "react";
+import React, {useState } from "react";
 import getDesignTokens from "styles/Theme";
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#4D7BAF',
+  }),
+}));
 
 function App() {
    const [mode, setMyMode] = useState(
@@ -13,11 +23,6 @@ function App() {
   );
     const theme = React.useMemo(() => 
     createTheme(getDesignTokens(mode)), [mode])
-    const [isOpen, setisOpen] = useState(false);
-    const closeMenu = () => {
-        setisOpen(false)
-    }
-    const inputElement = useRef(null);
   return (
      <ThemeProvider  theme={theme}>
       <CssBaseline />
@@ -32,35 +37,28 @@ function App() {
       }
       }>Change Theme</Button>
 
-      <Button ref={inputElement}
-      sx={{marginLeft: "100px"}}
-       variant="contained"
-        onClick={() => {
-          setisOpen(!isOpen)
-        }}
-        
-      >
-        open menu
-      </Button>
 
-      <Menu
-        id="basic-menu"
-        anchorEl={inputElement.current}
-        open={isOpen}
-        onClose={() => {
-        closeMenu()
-        }
-        }
-        slotProps={{
-          list: {
-            'aria-labelledby': 'basic-button',
-          },
-        }}
-      >
-        <MenuItem onClick={closeMenu}>Profile</MenuItem>
-        <MenuItem onClick={closeMenu}>My account</MenuItem>
-        <MenuItem onClick={closeMenu}>Logout</MenuItem>
-      </Menu>
+
+
+
+
+
+<Grid container spacing={2}>
+  <Grid size={{ xs: 6, md: 12 }}>
+    <Item>size=8</Item>
+  </Grid>
+  <Grid  size={{ xs: 6, md: 12 }}>
+    <Item sx={{bgcolor: {md:"teal"}}}>size=4</Item>
+  </Grid>
+  <Grid size={{ xs: 6, md: 12 }}>
+    <Item>size=4</Item>
+  </Grid>
+  <Grid  size={{ xs: 6, md: 12 }}>
+    <Item>size=8</Item>
+  </Grid>
+</Grid>
+
+
     </div>
   </ThemeProvider>
   );
