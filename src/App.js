@@ -1,4 +1,5 @@
 import { Button, createTheme, CssBaseline, Menu, MenuItem, ThemeProvider } from "@mui/material";
+import AppBarr from "component/AppBarr";
 import React, { useRef, useState } from "react";
 import getDesignTokens from "styles/Theme";
 
@@ -20,6 +21,7 @@ function App() {
   return (
      <ThemeProvider  theme={theme}>
       <CssBaseline />
+      <AppBarr/>
     <div className="App">
       <Button variant="text" color="primary"
       onClick={() => {
