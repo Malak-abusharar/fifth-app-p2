@@ -21,7 +21,7 @@ function App() {
       <AppBarr/>
 <Stack sx={{flexDirection:"row"}}>
   <MyList {...{setMyMode, theme}}/>
-  <Typography sx={{flexGrow:"3"}} className="border" variant="body1" color="initial">Section 2</Typography>
+  <Typography sx={{flexGrow:"3", height:"1000px"}} className="border" variant="body1" color="initial">Section 2</Typography>
   <Typography sx={{flexGrow:"2"}}  className="border" variant="body1" color="initial">Section 3</Typography>
 </Stack>
   </ThemeProvider>
