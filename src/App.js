@@ -22,13 +22,14 @@ function App() {
         : "dark",
   );
   const theme = React.useMemo(() => createTheme(getDesignTokens(mode)), [mode]);
+  const [showList, setShowList] = useState("none");
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
 <Box className={theme.palette.mode}>
-        <AppBarr />
+        <AppBarr {...{ showList, setShowList }}/>
         <Stack sx={{ flexDirection: "row" }}>
-          <MyList {...{ setMyMode, theme }} />
+          <MyList {...{ setMyMode, theme, showList, setShowList }} />
          <Posts/>
           {/* <Typography sx={{ flexGrow: "2" }} variant="body1" color="initial">
             Section 3
